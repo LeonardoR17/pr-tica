@@ -1,0 +1,172 @@
+/* Reset e Configurações Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container Principal do Caixa Eletrônico */
+.atm-container {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+}
+
+/* Cabeçalho */
+.atm-header h1 {
+    font-size: 2.5rem;
+    color: #1a73e8;
+    margin-bottom: 8px;
+}
+
+.atm-header p {
+    font-size: 1.1rem;
+    color: #5f6368;
+    margin-bottom: 30px;
+}
+
+/* Tela de Exibição */
+.display-screen {
+    background-color: #e8f0fe;
+    border: 2px dashed #1a73e8;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+    min-height: 100px; /* Altura aumentada para comportar os elementos */
+    display: flex;
+    flex-direction: column; /* Itens empilhados */
+    justify-content: center;
+    align-items: center;
+    gap: 15px; /* Espaço entre a mensagem e o campo de input */
+}
+/* Área de mensagens */
+#display-message {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #1967d2;
+    min-height: 25px; /* Garante espaço mesmo se a mensagem for vazia */
+}
+
+/* Formulário e Input */
+.atm-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Espaço entre o input e os botões */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #5f6368;
+    font-size: 0.9rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #d0e1fd;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+    color: #1967d2;
+    background-color: #f8f9fa;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+}
+
+.form-input::placeholder {
+    color: #a0c3ff;
+}
+/* Grid de Botões */
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Estilo dos Botões */
+.btn {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    padding: 18px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    background-color: #1967d2;
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    background-color: #cccccc;
+    color: #666666;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Botão de Perigo (Encerrar) */
+.btn-danger {
+    background-color: #d93025;
+    grid-column: 1 / -1; /* Ocupa as duas colunas */
+}
+
+.btn-danger:hover {
+    background-color: #c5221f;
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .atm-container {
+        padding: 20px;
+    }
+
+    .atm-header h1 {
+        font-size: 2rem;
+    }
+
+    .button-grid {
+        grid-template-columns: 1fr; /* Uma coluna em telas pequenas */
+    }
+
+    .btn-danger {
+        grid-column: auto; /* Reseta a expansão da coluna */
+    }
+}
